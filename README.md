@@ -22,3 +22,4 @@ I use a lot of different wayland compositors, and configuring every one of them 
 - [ ] Make ramproc autogenerate commands by filenames (without help text obviously)
 - [ ] Add all my configs here
 - [ ] Add an installer because why would i not make another installer (hopefully distro-agnostic, but idk, i use only arch now)
+- [ ] Rewrite in lua

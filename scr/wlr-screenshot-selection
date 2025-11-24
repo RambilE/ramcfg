@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+~/.rambile/scr/sfx/btn
+still -c 'slurp | grim -g- -' | wl-copy
+~/.rambile/scr/sfx/btnMod

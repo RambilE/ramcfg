@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# follow bash syntax for variable definition
+# i.e. 'meow="nyaa"' and not '"meow = nyaa"'
+set -eu # <-- do not touch this
+
+snd_pop_enable=1
+snd_volchange_enable=1
+snd_pop_volume=0.3
+snd_volchange_volume=1
+
+soft_menu="tofi"     # tofi
+soft_term="foot"     # foot
+soft_bar="waybar"    # waybar
+
+menu_orientation="verasef asd"  # horizontal, or vertical on any other value

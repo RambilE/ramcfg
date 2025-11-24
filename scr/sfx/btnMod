@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+source ~/.rambile/config
+pw-play --volume $snd_pop_volume /usr/share/sounds/ocean/stereo/button-pressed-modifier.oga &

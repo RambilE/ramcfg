@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+source ~/.rambile/config
+
+~/.rambile/scr/sfx/btn
+if [[ $soft_menu == "tofi" ]]; then
+    if ! [[ $(pidof tofi) == "" ]]; then
+        killall -r tofi.*
+    fi
+    cliphist list | tofi --prompt-text "clipboard /// " | clipvault get | wl-copy
+fi

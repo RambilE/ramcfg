@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+source ~/.rambile/config
+
+if [[ $soft_term == "foot" ]]; then
+    if [[ $(pgrep -fx "footclient -T wiremix wiremix") == "" ]]; then
+            footclient -T wiremix wiremix
+            exit
+    fi
+fi

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+source ~/.rambile/config
+
+~/.rambile/scr/sfx/btn &
+if [[ $soft_menu == "tofi" ]]; then
+    if ! [[ $(pidof tofi) == "" ]]; then
+        killall -r tofi.*
+    fi
+    if [[ $menu_orientation == "horizontal" ]]; then
+        tofi-drun --prompt-text "runner /// "; ~/.rambile/scr/sfx/btnMod &
+    else
+        tofi-drun --horizontal=false --height=30% --anchor=center --outline-width=1 --width=50% --prompt-text "runner /// "; ~/.rambile/scr/sfx/btnMod &
+    fi
+fi

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+source ~/.rambile/config
+if [[ $snd_volchange_enable == 1 ]]; then
+    pw-play --volume $snd_volchange_volume /usr/share/sounds/ocean/stereo/audio-volume-change.oga &
+fi

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+source ~/.rambile/config
+
+if [[ $soft_bar == "waybar" ]]; then
+    if [[ $XDG_SESSION_DESKTOP == "Hyprland" ]]; then
+        waybar -c .rambile/waybar/hypr/config.jsonc -s .rambile/waybar/style/catppuccin-mocha/style.css >/dev/null 2>&1 &
+    fi
+    if [[ $XDG_SESSION_DESKTOP == "Labwc" || "Sway" ]]; then
+        waybar -c .rambile/waybar/wlr/config.jsonc -s .rambile/waybar/style/catppuccin-mocha/style.css >/dev/null 2>&1 &
+    fi
+fi

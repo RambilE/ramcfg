@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+~/.rambile/scr/sfx/btn &
+killall -r tofi.*
+choice=$(printf "vu
+vol up
+vd
+vol down" | tofi --anchor bottom --prompt-text ":")
+
+~/.rambile/core/ramproc $choice
+
+~/.rambile/scr/sfx/btnMod &

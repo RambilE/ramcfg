@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+source ~/.rambile/config
+
+if [[ $(pidof gpu-screen-recorder-gtk) == "" ]]; then
+        gpu-screen-recorder-gtk >/dev/null 2>&1 &
+        exit
+fi
+
+~/.rambile/scr/sfx/btn
+if [[ $soft_menu == "tofi" ]]; then
+    if ! [[ $(pidof tofi) == "" ]]; then
+        killall -r tofi.*
+    fi
+    choice=$(printf "Save replay\nStop recording/replay\nToggle record sleep" | tofi --prompt-text "GSR controls /// "; ~/.rambile/scr/sfx/btnMod &)
+fi
+
+if [ "$choice" == "Toggle record sleep" ]; then
+    killall -SIGUSR2 gpu-screen-recorder; notify-send -t 2000 "GSR sleep is toggled!" "Gui is lying."
+    ~/.rambile/scr/sfx/btnMod
+
+elif [ "$choice" == "Stop recording/replay" ]; then
+    killall -SIGINT gpu-screen-recorder
+    ~/.rambile/scr/sfx/btnMod
+
+elif [ "$choice" == "Save replay" ]; then
+    replayDir=$(cat ~/.config/gpu-screen-recorder/config | grep -oP "(replay.save_directory)\K.*")
+    killall -SIGUSR1 gpu-screen-recorder; notify-send -t 2000 "Saved replay!" "Saved in $replayDir"
+    ~/.rambile/scr/sfx/btnMod
+fi

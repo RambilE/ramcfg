@@ -1,0 +1,142 @@
+#!/usr/bin/env bash
+# rambile .files command processor
+set -eu
+
+scr=~/.rambile/scr/
+ramdir=~/.rambile/
+ch="${1:-err}"
+ch2="${2:-err}"
+
+
+case $ch in
+    meow)
+        echo meow!
+    ;;
+
+    r | run)
+        "$scr"drun
+    ;;
+    v | vol)
+        case $ch2 in
+            u | up)
+                "$scr"pw-volume-up
+            ;;
+            d | down)
+                "$scr"pw-volume-down
+            ;;
+            m | mute)
+                "$scr"pw-volume-mute
+            ;;
+            r | reset)
+                "$scr"pw-volume-reset
+            ;;
+            h | help)
+                source "$ramdir"core/text
+                printf '%s' "$help_vol"
+            ;;
+            err)
+                source "$ramdir"core/text
+                printf "$errnoargprov"
+                printf '%s' "$help_vol"
+            ;;
+            *)
+                source "$ramdir"core/text
+                printf "$errnoarg"
+                printf '%s' "$help_vol"
+        esac
+    ;;
+    vu)
+        "$scr"pw-volume-up
+    ;;
+    vd)
+        "$scr"pw-volume-down
+    ;;
+    vm)
+        "$scr"pw-volume-mute
+    ;;
+    vr)
+        "$scr"pw-volume-reset
+    ;;
+    m | mic)
+        case $2 in
+            u | up)
+                "$scr"pw-mic-up
+            ;;
+            d | down)
+                "$scr"pw-mic-down
+            ;;
+            m | mute)
+                "$scr"pw-mic-mute
+            ;;
+            r | reset)
+                "$scr"pw-mic-reset
+            ;;
+            h | help)
+                source "$ramdir"core/text
+                printf '%s' "$help_mic"
+            ;;
+            err)
+                source "$ramdir"core/text
+                printf "$errnoargprov"
+                printf '%s' "$help_mic"
+            ;;
+            *)
+                source "$ramdir"core/text
+                printf "$errnoarg"
+                printf '%s' "$help_mic"
+        esac
+    ;;
+    s | screenshot)
+        case $ch2 in
+            h | help)
+                source "$ramdir"core/text
+                printf '%s' "$help_screenshot" | fold -s -w 80
+                exit 0
+        esac
+        "$scr"wlr-screenshot-selection
+    ;;
+    g | recorder)
+        case $ch2 in
+            h | help)
+                source "$ramdir"core/text
+                printf '%s' "$help_gsr" | fold -s -w 80
+                exit 0
+        esac
+        "$scr"gsr
+    ;;
+    c | clipboard)
+        case $ch2 in
+            h | help)
+                source "$ramdir"core/text
+                printf '%s' "$help_cliphist"
+                exit 0
+        esac
+        "$scr"cliphist
+    ;;
+    w | wiremix)
+        case $ch2 in
+            h | help)
+                source "$ramdir"core/text
+                printf '%s' "$help_wiremix"
+                exit 0
+        esac
+        "$scr"wiremix
+    ;;
+
+    #b / bar)
+    h | help)
+        source "$ramdir"core/text
+        printf "$help_general"
+    ;;
+
+    err)
+        source "$ramdir"core/text
+        printf "$errnoargprov"
+        printf "$help_general"
+    ;;
+    *)
+        source "$ramdir"core/text
+        printf "$errnoarg"
+        printf "$help_general"
+    ;;
+esac

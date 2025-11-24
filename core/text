@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+source "$ramdir"core/col
+
+errnoargprov="$(tred)    Error: no argument provided.$(tclr)\n"
+errnoarg="$(tred)    Error: the argument does not exist.$(tclr)\n"
+
+help_general="Usage: ramproc [OPTION] ([ARGUMENT])
+rambile .files command processor.
+It is used for unified controls in different environments.
+You can get help for needed option.
+
+Examples:
+    ramproc vol u  Will increase sink volume
+    ramproc run    Will launch a runner
+
+Options:
+    r, run   Start a runner specified in config
+    v, vol   Controls for default pipewire audio sink
+    m, mic   Controls for default pipewire audio source
+    s, screenshot  A freezing screenshot picker
+    g, recorder    Open gpu screen recorder
+    c, clipboard   Start a picker for clipboard contents
+    w, wiremix     Open wiremix (pipewire tui)
+    h, help  Prints this text
+"
+
+help_vol="Usage: ramproc v/vol [ARGUMENT]
+Control volume of a default pipewire audio sink (e.g. headphones)
+
+Arguments:
+    u, up     Increases volume by 5%
+    d, down   Decreases volume by 5%
+    m, mute   Toggles mute of sink
+    r, reset  Reset volume to the default (100%)
+    h, help   Prints this text
+"
+
+help_mic="Usage: ramproc m/mic [ARGUMENT]
+Control volume of a default pipewire audio source (e.g. microphone)
+
+Arguments:
+    u, up     Increases volume by 5%
+    d, down   Decreases volume by 5%
+    m, mute   Toggles mute of source
+    r, reset  Reset volume to the default (100%)
+    h, help   Prints this text
+"
+
+help_screenshot="Usage: ramproc s/screenshot
+Freezes your screen for you to make a selection that will be copied to your clipboard
+"
+
+help_gsr="Usage: ramproc g/recorder
+If not already running, launches gtk ui for gpu screen recorder, after that it will launch a menu with options for gsr
+"
+
+help_cliphist="Usage: ramproc c/clipboard
+Shows you your clipboard contents in your preferred dmenu clone
+"
+
+help_wiremix="Usage: ramproc w/wiremix
+Launches wiremix (pipewire controls etc.) in your preffered terminal.
+"

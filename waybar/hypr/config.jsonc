@@ -48,12 +48,6 @@
         "on-scroll-up": "hyprctl dispatch workspace -1",
         "on-scroll-down": "hyprctl dispatch workspace +1",
     },
-
-    "custom/fullscreen": {
-        "exec": "~/.config/hypr/rambile/dotscripts/fullscreencheck.lua",
-        "on-click": "hyprctl dispatch fullscreen 1",
-        "on-click-right": "hyprctl dispatch fullscreen",
-    },
     "hyprland/window": {
        "icon": false,
        "icon-size": 20,

@@ -9,6 +9,6 @@ if [[ $soft_menu == "tofi" ]]; then
     if [[ $menu_orientation == "horizontal" ]]; then
         tofi-drun --prompt-text "runner /// "; ~/.rambile/scr/sfx/btnMod &
     else
-        tofi-drun --horizontal=false --height=30% --anchor=center --outline-width=1 --width=50% --prompt-text "runner /// "; ~/.rambile/scr/sfx/btnMod &
+        tofi-drun --horizontal=false --height=30% --anchor=center --outline-width=1 --corner-radius=10 --width=50% --prompt-text "runner /// "; ~/.rambile/scr/sfx/btnMod &
     fi
 fi
